@@ -1,5 +1,4 @@
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 
@@ -23,15 +22,21 @@ public final class Song {
         // TODO(1.1): validate input — title/artist ห้าม null/ว่าง,
         //            tags ห้าม null และห้ามมีสมาชิกเป็น null/ว่าง
         //            ผิดเงื่อนไขให้ throw IllegalArgumentException
-        if(title == null|| title.isBlank())throw new IllegalArgumentException();
-        if(artist == null||artist.isBlank())throw new IllegalArgumentException();
+        if (title == null || title.isBlank())  throw new IllegalArgumentException("title ห้ามเป็น null หรือว่าง");
+        
+        if (artist == null || artist.isBlank()) throw new IllegalArgumentException("artist ห้ามเป็น null หรือว่าง");
+        
+        if (tags == null) throw new IllegalArgumentException("tags ห้ามเป็น null");
+        
+        for (String t : tags) {
+            if (t == null || t.isBlank()) throw new IllegalArgumentException("tag แต่ละตัวห้าม null หรือว่าง");
+            
+        }
         this.title = title;
         this.artist = artist;
-        // TODO(1.2): ✗ เก็บลูกศรตรง ๆ = rep exposure ขาเข้า → defensive copy!
-        this.tags = tags;
-         if (tags == null)  throw new IllegalArgumentException("tags ห้ามเป็น null");
-        for (String t : tags) if (t == null || t.isBlank()) throw new IllegalArgumentException("tag แต่ละตัวห้าม null หรือว่าง");
+        this.tags = new ArrayList<>(tags);
     }
+    
 
     // ---------- observers ----------
 
